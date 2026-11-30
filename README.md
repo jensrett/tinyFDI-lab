@@ -18,11 +18,11 @@ The Sensor Diagnostics Layer enables resource-efficient fault detection, isolati
 
 The long-term goal is to establish an open, reusable, and hardware-portable middleware for trustworthy sensor data in IoT networks.
 
-![Layer](OverviewLayer.svg)
-
-*Proposed architecture; the general-purpose framework and assurance interfaces are not yet implemented.*
-
-The planned design workflow will investigate residual generator selection, numerical representations and target-specific implementations. The embedded runtime will execute selected diagnostic algorithms, evaluate residuals and provide diagnostic information to applications. Fault compensation and virtual sensors are possible extensions where sufficient analytical redundancy exists.
+<p align="center">
+  <img src="OverviewLayer.svg" width="70%" alt="TinyFDI Functional Architecture">
+  <br>
+  <em> Layer model of TinyFDI in intelligent IoT networks.</em>
+</p>
 
 ### Sensor Data Assurance
 
