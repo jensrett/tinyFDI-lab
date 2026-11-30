@@ -1,3 +1,23 @@
+<p align="center">
+  <img src="assets/logo.png"
+       width="75%"
+       alt="TinyFDI Logo">
+</p>
+
+<p align="center">
+  <strong>
+    Resource-Aware Fault Diagnosis and Sensor Data Assurance
+    for Embedded and Connected Systems
+  </strong>
+</p>
+
+<p align="center">
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg">
+  </a>
+  <img src="https://img.shields.io/badge/Status-Early%20Development-yellow.svg">
+</p>
+
 # Three-Tank Embedded Fault Diagnosis Benchmark
 
 This benchmark investigates the impact of residual generator causality and numerical representation on computational cost and numerical accuracy in embedded fault diagnosis. Two residual generators derived from the same minimally structurally overdetermined (MSO) equation set are evaluated using three numerical representations.
