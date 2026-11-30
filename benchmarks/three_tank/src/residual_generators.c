@@ -1,86 +1,288 @@
+
 #include "residual_generators.h"
+
 #include <limits.h>
-/* Same operation order as the FDT generated cores. No reciprocal folding. */
-#define REAL(T, S)                                                             \
-  T int_##S(const T z[3], State_##S *s, const Params_##S *p, T Ts) {           \
-    T p1 = s->p1, p2 = s->p2;                                                  \
-    T q1 = (p1 - p2) / p->Rv1;                                                 \
-    T dp1 = (z[2] - q1) / p->CT1, dp2 = (q1 - z[1]) / p->CT2;                  \
-    T r = p1 - z[0];                                                           \
-    s->p1 = p1 + Ts * dp1;                                                     \
-    s->p2 = p2 + Ts * dp2;                                                     \
-    return r;                                                                  \
-  }                                                                            \
-  T diff_##S(const T z[3], State_##S *s, const Params_##S *p, T Ts) {          \
-    T p1 = z[0], dp1 = (p1 - s->p1) / Ts;                                      \
-    T q1 = -p->CT1 * dp1 + z[2];                                               \
-    T p2 = -p->Rv1 * q1 + p1;                                                  \
-    T dp2 = (p2 - s->p2) / Ts;                                                 \
-    T r = -dp2 + (q1 - z[1]) / p->CT2;                                         \
-    s->p1 = p1;                                                                \
-    s->p2 = p2;                                                                \
-    return r;                                                                  \
-  }
-REAL(double, f64)
-REAL(float, f32)
-#undef REAL
-/* Signed Q12.20 (12 bits including sign). Round nearest, ties away from zero.
- * Saturate every primitive, count saturation/division-by-zero events.
- * All intermediates bounded by int64_t; no signed shifting or wraparound. */
-static int32_t sat(int64_t x, State_q20 *s) {
-  if (x > INT32_MAX) {
+
+/*
+ * Sensor measurement indices:
+ *
+ * y1: Pressure in tank 1
+ * y2: Flow between tank 2 and tank 3
+ * y3: Inlet flow
+ */
+
+enum { SENSOR_P1 = 0, SENSOR_Q2 = 1, SENSOR_Q0 = 2 };
+
+/* Integral causality - float64 */
+
+double int_f64(const double z[3], State_f64 *s, const Params_f64 *p,
+               double Ts) {
+  double p1 = s->p1;
+  double p2 = s->p2;
+
+  /* Flow between tank 1 and tank 2 */
+  double q1 = (p1 - p2) / p->Rv1;
+
+  /* Tank dynamics */
+  double dp1 = (z[SENSOR_Q0] - q1) / p->CT1;
+  double dp2 = (q1 - z[SENSOR_Q2]) / p->CT2;
+
+  /* Compare estimated and measured pressure */
+  double residual = p1 - z[SENSOR_P1];
+
+  /* Explicit Euler integration */
+  s->p1 = p1 + Ts * dp1;
+  s->p2 = p2 + Ts * dp2;
+
+  return residual;
+}
+
+/* Derivative causality - float64 */
+
+double diff_f64(const double z[3], State_f64 *s, const Params_f64 *p,
+                double Ts) {
+  double p1 = z[SENSOR_P1];
+
+  /* Backward difference */
+  double dp1 = (p1 - s->p1) / Ts;
+
+  /* Reconstruct the internal flow */
+  double q1 = -p->CT1 * dp1 + z[SENSOR_Q0];
+
+  /* Reconstruct the pressure in tank 2 */
+  double p2 = -p->Rv1 * q1 + p1;
+
+  double dp2 = (p2 - s->p2) / Ts;
+
+  /* Evaluate the mass balance of tank 2 */
+  double residual = -dp2 + (q1 - z[SENSOR_Q2]) / p->CT2;
+
+  /* Store pressures for the next sample */
+  s->p1 = p1;
+  s->p2 = p2;
+
+  return residual;
+}
+
+/* Integral causality - float32 */
+
+float int_f32(const float z[3], State_f32 *s, const Params_f32 *p, float Ts) {
+  float p1 = s->p1;
+  float p2 = s->p2;
+
+  /* Flow between tank 1 and tank 2 */
+  float q1 = (p1 - p2) / p->Rv1;
+
+  /* Tank dynamics */
+  float dp1 = (z[SENSOR_Q0] - q1) / p->CT1;
+  float dp2 = (q1 - z[SENSOR_Q2]) / p->CT2;
+
+  /* Compare estimated and measured pressure */
+  float residual = p1 - z[SENSOR_P1];
+
+  /* Explicit Euler integration */
+  s->p1 = p1 + Ts * dp1;
+  s->p2 = p2 + Ts * dp2;
+
+  return residual;
+}
+
+/* Derivative causality - float32 */
+
+float diff_f32(const float z[3], State_f32 *s, const Params_f32 *p, float Ts) {
+  float p1 = z[SENSOR_P1];
+
+  /* Backward difference */
+  float dp1 = (p1 - s->p1) / Ts;
+
+  /* Reconstruct the internal flow */
+  float q1 = -p->CT1 * dp1 + z[SENSOR_Q0];
+
+  /* Reconstruct the pressure in tank 2 */
+  float p2 = -p->Rv1 * q1 + p1;
+
+  float dp2 = (p2 - s->p2) / Ts;
+
+  /* Evaluate the mass balance of tank 2 */
+  float residual = -dp2 + (q1 - z[SENSOR_Q2]) / p->CT2;
+
+  /* Store pressures for the next sample */
+  s->p1 = p1;
+  s->p2 = p2;
+
+  return residual;
+}
+
+/*
+ * Signed Q12.20 fixed-point arithmetic
+ *
+ * - 32-bit representation
+ * - 20 fractional bits
+ * - 64-bit intermediate results
+ * - Rounding to nearest, ties away from zero
+ * - Saturation in case of overflow
+ *
+ * Saturation and division-by-zero events are recorded
+ * in the arithmetic fault counter.
+ */
+
+/* Limit a 64-bit intermediate to the signed 32-bit range */
+
+static int32_t q20_saturate(int64_t value, State_q20 *s) {
+  if (value > INT32_MAX) {
     s->faults++;
     return INT32_MAX;
   }
-  if (x < INT32_MIN) {
+
+  if (value < INT32_MIN) {
     s->faults++;
     return INT32_MIN;
   }
-  return (int32_t)x;
+
+  return (int32_t)value;
 }
-static int32_t add(int32_t a, int32_t b, State_q20 *s) {
-  return sat((int64_t)a + b, s);
+
+/* Fixed-point addition */
+
+static int32_t q20_add(int32_t a, int32_t b, State_q20 *s) {
+  return q20_saturate((int64_t)a + b, s);
 }
-static int32_t sub(int32_t a, int32_t b, State_q20 *s) {
-  return sat((int64_t)a - b, s);
+
+/* Fixed-point subtraction */
+
+static int32_t q20_subtract(int32_t a, int32_t b, State_q20 *s) {
+  return q20_saturate((int64_t)a - b, s);
 }
-static int32_t neg(int32_t a, State_q20 *s) { return sat(-(int64_t)a, s); }
-static int32_t mul(int32_t a, int32_t b, State_q20 *s) {
-  int64_t x = (int64_t)a * b;
-  int64_t m = x < 0 ? -x : x;
-  m = (m + Q_SCALE / 2) / Q_SCALE;
-  return sat(x < 0 ? -m : m, s);
+
+/* Fixed-point negation */
+
+static int32_t q20_negate(int32_t value, State_q20 *s) {
+  return q20_saturate(-(int64_t)value, s);
 }
-static int32_t divq(int32_t a, int32_t b, State_q20 *s) {
-  if (!b) {
+
+/* Fixed-point multiplication */
+
+static int32_t q20_multiply(int32_t a, int32_t b, State_q20 *s) {
+  int64_t product = (int64_t)a * b;
+
+  /* Use the magnitude for symmetric rounding */
+  int64_t magnitude = product < 0 ? -product : product;
+
+  /* Restore Q12.20 scaling and round */
+  magnitude = (magnitude + Q_SCALE / 2) / Q_SCALE;
+
+  /* Restore the sign */
+  int64_t result = product < 0 ? -magnitude : magnitude;
+
+  return q20_saturate(result, s);
+}
+
+/* Fixed-point division */
+
+static int32_t q20_divide(int32_t a, int32_t b, State_q20 *s) {
+  if (b == 0) {
     s->faults++;
+
     return a < 0 ? INT32_MIN : INT32_MAX;
   }
-  int64_t x = (int64_t)a * Q_SCALE, d = b;
-  int64_t m = x < 0 ? -x : x, n = d < 0 ? -d : d;
-  m = (m + n / 2) / n;
-  return sat((x < 0) != (d < 0) ? -m : m, s);
+
+  /* Preserve the fractional bits during division */
+  int64_t numerator = (int64_t)a * Q_SCALE;
+  int64_t denominator = b;
+
+  int64_t numerator_abs = numerator < 0 ? -numerator : numerator;
+
+  int64_t denominator_abs = denominator < 0 ? -denominator : denominator;
+
+  /* Divide and round to the nearest integer */
+  int64_t magnitude = (numerator_abs + denominator_abs / 2) / denominator_abs;
+
+  /* Restore the sign */
+  int64_t result =
+      (numerator < 0) != (denominator < 0) ? -magnitude : magnitude;
+
+  return q20_saturate(result, s);
 }
+
+/* Integral causality - Q12.20 fixed-point */
+
 int32_t int_q20(const int32_t z[3], State_q20 *s, const Params_q20 *p,
                 int32_t Ts) {
-  int32_t p1 = s->p1, p2 = s->p2;
-  int32_t q1 = divq(sub(p1, p2, s), p->Rv1, s);
-  int32_t dp1 = divq(sub(z[2], q1, s), p->CT1, s);
-  int32_t dp2 = divq(sub(q1, z[1], s), p->CT2, s);
-  int32_t r = sub(p1, z[0], s);
-  s->p1 = add(p1, mul(Ts, dp1, s), s);
-  s->p2 = add(p2, mul(Ts, dp2, s), s);
-  return r;
+  int32_t p1 = s->p1;
+  int32_t p2 = s->p2;
+
+  /* Flow between tank 1 and tank 2 */
+  int32_t pressure_difference = q20_subtract(p1, p2, s);
+
+  int32_t q1 = q20_divide(pressure_difference, p->Rv1, s);
+
+  /* Tank 1 dynamics */
+  int32_t flow_difference_1 = q20_subtract(z[SENSOR_Q0], q1, s);
+
+  int32_t dp1 = q20_divide(flow_difference_1, p->CT1, s);
+
+  /* Tank 2 dynamics */
+  int32_t flow_difference_2 = q20_subtract(q1, z[SENSOR_Q2], s);
+
+  int32_t dp2 = q20_divide(flow_difference_2, p->CT2, s);
+
+  /* Compare estimated and measured pressure */
+  int32_t residual = q20_subtract(p1, z[SENSOR_P1], s);
+
+  /* Explicit Euler integration */
+  int32_t delta_p1 = q20_multiply(Ts, dp1, s);
+
+  s->p1 = q20_add(p1, delta_p1, s);
+
+  int32_t delta_p2 = q20_multiply(Ts, dp2, s);
+
+  s->p2 = q20_add(p2, delta_p2, s);
+
+  return residual;
 }
+
+/* Derivative causality - Q12.20 fixed-point */
+
 int32_t diff_q20(const int32_t z[3], State_q20 *s, const Params_q20 *p,
                  int32_t Ts) {
-  int32_t p1 = z[0], dp1 = divq(sub(p1, s->p1, s), Ts, s);
-  int32_t q1 = add(mul(neg(p->CT1, s), dp1, s), z[2], s);
-  int32_t p2 = add(mul(neg(p->Rv1, s), q1, s), p1, s);
-  int32_t dp2 = divq(sub(p2, s->p2, s), Ts, s);
-  int32_t a = neg(dp2, s), b = divq(sub(q1, z[1], s), p->CT2, s);
-  int32_t r = add(a, b, s);
+  int32_t p1 = z[SENSOR_P1];
+
+  /* Backward difference */
+  int32_t delta_p1 = q20_subtract(p1, s->p1, s);
+
+  int32_t dp1 = q20_divide(delta_p1, Ts, s);
+
+  /* Reconstruct the internal flow */
+  int32_t negative_CT1 = q20_negate(p->CT1, s);
+
+  int32_t flow_term = q20_multiply(negative_CT1, dp1, s);
+
+  int32_t q1 = q20_add(flow_term, z[SENSOR_Q0], s);
+
+  /* Reconstruct the pressure in tank 2 */
+  int32_t negative_Rv1 = q20_negate(p->Rv1, s);
+
+  int32_t pressure_term = q20_multiply(negative_Rv1, q1, s);
+
+  int32_t p2 = q20_add(pressure_term, p1, s);
+
+  /* Backward difference */
+  int32_t delta_p2 = q20_subtract(p2, s->p2, s);
+
+  int32_t dp2 = q20_divide(delta_p2, Ts, s);
+
+  /* Evaluate the mass balance of tank 2 */
+  int32_t negative_dp2 = q20_negate(dp2, s);
+
+  int32_t flow_difference = q20_subtract(q1, z[SENSOR_Q2], s);
+
+  int32_t expected_dp2 = q20_divide(flow_difference, p->CT2, s);
+
+  int32_t residual = q20_add(negative_dp2, expected_dp2, s);
+
+  /* Store pressures for the next sample */
   s->p1 = p1;
   s->p2 = p2;
-  return r;
+
+  return residual;
 }
