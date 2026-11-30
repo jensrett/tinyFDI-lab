@@ -1,0 +1,7 @@
+scenario,variant,samples,instructions,instructions_per_sample
+fV1_noise,int_f64,1000,674978,674.978
+fV1_noise,diff_f64,1000,1745847,1745.847
+fV1_noise,int_f32,1000,33006,33.006
+fV1_noise,diff_f32,1000,31007,31.007
+fV1_noise,int_q20,1000,480888,480.888
+fV1_noise,diff_q20,1000,522869,522.869
