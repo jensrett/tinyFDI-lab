@@ -10,22 +10,15 @@ Connected devices rely on sensor measurements for monitoring, decision-making an
 
 Deploying such methods on microcontrollers requires consideration of numerical accuracy, computational effort and memory requirements. TinyFDI aims to make these trade-offs explicit throughout the design and deployment process.
 
-## Project vision
+## Project Vision
 
-The proposed framework connects an offline design workflow with an embedded diagnostic runtime and a Sensor Data Assurance Layer.
+TinyFDI provides an embedded diagnostic runtime for connected embedded systems. It introduces two complementary functional layers: a Sensor Diagnostics Layer and a Sensor Data Assurance Layer.
 
-```mermaid
-flowchart TD
-    M[System and sensor models] --> D[Structural analysis and residual selection]
-    D --> G[Target-aware code generation]
-    G --> R[Embedded diagnostic runtime]
-    S[Sensor measurements] --> R
-    R --> F[Fault detection and isolation]
-    F --> A[Sensor Data Assurance Layer]
-    S --> A
-    A --> L[Local applications]
-    A --> I[Connected applications via JSON / MQTT]
-```
+The Sensor Diagnostics Layer enables resource-efficient fault detection, isolation, and compensation directly on embedded devices. The Sensor Data Assurance Layer provides a unified interface to transfer sensor data and its metainformation such as diagnostic information, validity status, and data quality metadata for local and distributed applications.
+
+The long-term goal is to establish an open, reusable, and hardware-portable middleware for trustworthy sensor data in IoT networks.
+
+![Layer](OverviewLayer.svg)
 
 *Proposed architecture; the general-purpose framework and assurance interfaces are not yet implemented.*
 
