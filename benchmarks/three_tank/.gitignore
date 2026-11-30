@@ -1,0 +1,12 @@
+build/
+.venv/
+__pycache__/
+*.so
+*.pyc
+robot_output.xml
+log.html
+report.html
+logs/
+snapshots/
+results/renode*.csv
+results/comparison.csv

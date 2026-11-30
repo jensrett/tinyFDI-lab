@@ -1,0 +1,5 @@
+faultdiagnosistoolbox==0.12.6
+numpy
+sympy
+matplotlib
+setuptools

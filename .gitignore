@@ -1,0 +1,38 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.so
+
+# Zephyr build artifacts
+build/
+build_*/
+*.elf
+*.hex
+*.bin
+*.o
+*.a
+
+# Renode and Robot Framework
+snapshots/
+logs/
+*.save
+*.log
+robot_output.xml
+output.xml
+log.html
+report.html
+
+# Local tool installations
+.tools/
+.deps/
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.zip
+.env

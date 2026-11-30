@@ -1,0 +1,122 @@
+=== running "git rev-parse HEAD" in manifest (zephyr):
+3568e1b6d5cdd51a6b964a2a1d6d29200fea2056
+=== running "git rev-parse HEAD" in acpica (modules/lib/acpica):
+8d24867bc9c9d81c81eeac59391cda59333affd4
+=== running "git rev-parse HEAD" in cmsis (modules/hal/cmsis):
+512cc7e895e8491696b61f7ba8066b4a182569b8
+=== running "git rev-parse HEAD" in cmsis-dsp (modules/lib/cmsis-dsp):
+97512610ec92058f0119450b9e743eeb7e95b5c8
+=== running "git rev-parse HEAD" in cmsis-nn (modules/lib/cmsis-nn):
+e9328d612ea3ea7d0d210d3ac16ea8667c01abdd
+=== running "git rev-parse HEAD" in cmsis_6 (modules/hal/cmsis_6):
+30a859f44ef8ab4dc8f84b03ed586fd16ccf9d74
+=== running "git rev-parse HEAD" in edtt (tools/edtt):
+c282625e694f0b53ea53e13231ea6d2f49411768
+=== running "git rev-parse HEAD" in fatfs (modules/fs/fatfs):
+f4ead3bf4a6dab3a07d7b5f5315795c073db568d
+=== running "git rev-parse HEAD" in hal_adi (modules/hal/adi):
+eeb155f7382343438114605963ae64436cc53434
+=== running "git rev-parse HEAD" in hal_afbr (modules/hal/afbr):
+4e1eea7ea283db9d9ce529b0e9f89c0b5c2660e3
+=== running "git rev-parse HEAD" in hal_ambiq (modules/hal/ambiq):
+5efc0228528a8adce5eae0d226fac85d2551eb3b
+=== running "git rev-parse HEAD" in hal_atmel (modules/hal/atmel):
+065e57c5013051c8b7f2256271349c6942bd9344
+=== running "git rev-parse HEAD" in hal_bouffalolab (modules/hal/bouffalolab):
+89df8327276755b5935dc4cc2f2f68e27a8dba3d
+=== running "git rev-parse HEAD" in hal_espressif (modules/hal/espressif):
+af6cfa2e3e7098b596062ab516b80a48a7ba7332
+=== running "git rev-parse HEAD" in hal_ethos_u (modules/hal/ethos_u):
+fd5d5b7b36b209f2c48635de5d6c9b8dbf0bfff0
+=== running "git rev-parse HEAD" in hal_gigadevice (modules/hal/gigadevice):
+ee0e31302c21b2a465dc303b3ced8c606c2167c8
+=== running "git rev-parse HEAD" in hal_infineon (modules/hal/infineon):
+f3c571f772209b5970bdd1806da641244b5c4c38
+=== running "git rev-parse HEAD" in hal_intel (modules/hal/intel):
+82a33b2de29523d9ce572b3d0110a808665cd3ff
+=== running "git rev-parse HEAD" in hal_microchip (modules/hal/microchip):
+89754d87258945ceb1cff8ecee0ddd8852396ae8
+=== running "git rev-parse HEAD" in hal_nordic (modules/hal/nordic):
+7858281d843468fe53c829995fb63f45a227387a
+=== running "git rev-parse HEAD" in hal_nuvoton (modules/hal/nuvoton):
+9b455fffd6dd3936c5a4eb575e4d33edbcf1b6b0
+=== running "git rev-parse HEAD" in hal_nxp (modules/hal/nxp):
+6d6ab91d5cc71c872353af1957d19f3d930df0fd
+=== running "git rev-parse HEAD" in hal_openisa (modules/hal/openisa):
+eabd530a64d71de91d907bad257cd61aacf607bc
+=== running "git rev-parse HEAD" in hal_quicklogic (modules/hal/quicklogic):
+bad894440fe72c814864798c8e3a76d13edffb6c
+=== running "git rev-parse HEAD" in hal_renesas (modules/hal/renesas):
+a279c14e196cb0904593035888a334dcd2c720bd
+=== running "git rev-parse HEAD" in hal_rpi_pico (modules/hal/rpi_pico):
+09e957522da60581cf7958b31f8e625d969c69a5
+=== running "git rev-parse HEAD" in hal_sifli (modules/hal/sifli):
+7be421088b6fa2910917f3f8b656ded01e21b4e8
+=== running "git rev-parse HEAD" in hal_silabs (modules/hal/silabs):
+5d75cba8a1b0e9a747ae387d9ffbb1bf7cd8c529
+=== running "git rev-parse HEAD" in hal_st (modules/hal/st):
+9f81b4427e955885398805b7bca0da3a8cd9109c
+=== running "git rev-parse HEAD" in hal_stm32 (modules/hal/stm32):
+286dd285b5bb4fddafdfff27b5405264e5a61bfe
+=== running "git rev-parse HEAD" in hal_tdk (modules/hal/tdk):
+6727477af1e46fa43878102489b9672a9d24e39f
+=== running "git rev-parse HEAD" in hal_telink (modules/hal/telink):
+4226c7fc17d5a34e557d026d428fc766191a0800
+=== running "git rev-parse HEAD" in hal_ti (modules/hal/ti):
+cc049020152585c4e968b83c084d230234b6d852
+=== running "git rev-parse HEAD" in hal_wch (modules/hal/wch):
+6dd313768b5f4cc69baeac4ce6e59f2038eb8ce5
+=== running "git rev-parse HEAD" in hal_wurthelektronik (modules/hal/wurthelektronik):
+7c1297ea071d03289112eb24e789c89c7095c0a2
+=== running "git rev-parse HEAD" in hal_xtensa (modules/hal/xtensa):
+3cc9e3a9360be5c96c956dce84064b85439b6769
+=== running "git rev-parse HEAD" in hostap (modules/lib/hostap):
+cf05f33f594de6b62840a3b0dd435f10467a2e4c
+=== running "git rev-parse HEAD" in liblc3 (modules/lib/liblc3):
+48bbd3eacd36e99a57317a0a4867002e0b09e183
+=== running "git rev-parse HEAD" in libmctp (modules/lib/libmctp):
+b97860e78998551af99931ece149eeffc538bdb1
+=== running "git rev-parse HEAD" in libmetal (modules/hal/libmetal):
+91d38634d1882f0a2151966f8c5c230ce1c0de7b
+=== running "git rev-parse HEAD" in libsbc (modules/lib/libsbc):
+8e1beda02acb8972e29e6edbb423f7cafe16e445
+=== running "git rev-parse HEAD" in littlefs (modules/fs/littlefs):
+8f5ca347843363882619d8f96c00d8dbd88a8e79
+=== running "git rev-parse HEAD" in lora-basics-modem (modules/lib/lora-basics-modem):
+9a14f6772c1d6e303bacb2d594c8063bb804b6ee
+=== running "git rev-parse HEAD" in loramac-node (modules/lib/loramac-node):
+fb00b383072518c918e2258b0916c996f2d4eebe
+=== running "git rev-parse HEAD" in lvgl (modules/lib/gui/lvgl):
+b03edc8e6282a963cd312cd0b409eb5ce263ea75
+=== running "git rev-parse HEAD" in mbedtls (modules/crypto/mbedtls):
+c5b06d89c9c498d8fc8659ce31f7e53137b6270f
+=== running "git rev-parse HEAD" in mcuboot (bootloader/mcuboot):
+96576b341ee19f1c3af6622256b0d4f3d408e1e3
+=== running "git rev-parse HEAD" in mipi-sys-t (modules/debug/mipi-sys-t):
+5a9d6055b62edc54566d6d0034d9daec91749b98
+=== running "git rev-parse HEAD" in nanopb (modules/lib/nanopb):
+7307ce399b81ddcb3c3a5dc862c52d4754328d38
+=== running "git rev-parse HEAD" in net-tools (tools/net-tools):
+64d7acc661ae2772282570f21beab85d02f2f35c
+=== running "git rev-parse HEAD" in nrf_hw_models (modules/bsim_hw_models/nrf_hw_models):
+26ed181181eed53e400db8f63fa83c566a05d971
+=== running "git rev-parse HEAD" in nrf_wifi (modules/lib/nrf_wifi):
+e269670cd17fb8ccc4b7004544276bc7d9578496
+=== running "git rev-parse HEAD" in open-amp (modules/lib/open-amp):
+c30a6d8b92fcebdb797fc1a7698e8729e250f637
+=== running "git rev-parse HEAD" in openthread (modules/lib/openthread):
+2bc7712f57af22058770d1ef131ad3da79a0c764
+=== running "git rev-parse HEAD" in percepio (modules/debug/percepio):
+132ed87d617578a6cb70a2443f43e117c315e0f0
+=== running "git rev-parse HEAD" in picolibc (modules/lib/picolibc):
+ca8b6ebba5226a75545e57a140443168a26ba664
+=== running "git rev-parse HEAD" in segger (modules/debug/segger):
+9f08435a79d41133d7046b7c59d1b25929eda450
+=== running "git rev-parse HEAD" in trusted-firmware-a (modules/tee/tf-a/trusted-firmware-a):
+0a29cac8fe0f7bdb835b469d9ea11b8e17377a92
+=== running "git rev-parse HEAD" in trusted-firmware-m (modules/tee/tf-m/trusted-firmware-m):
+04aa7243e04946b5422b124bea9c0675ab6b120f
+=== running "git rev-parse HEAD" in uoscore-uedhoc (modules/lib/uoscore-uedhoc):
+54abc109c9c0adfd53c70077744c14e454f04f4a
+=== running "git rev-parse HEAD" in zcbor (modules/lib/zcbor):
+9b07780aca6fb21f82a241ba386ad9b379809337
