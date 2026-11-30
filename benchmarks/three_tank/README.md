@@ -115,7 +115,7 @@ The following results were obtained for the `fV1_noise` scenario. Reductions are
 
 | Causality | Representation | Instructions/sample | Reduction vs. float64 | Max. absolute error | State size |
 |---|---|---:|---:|---:|---:|
-| Integral | float64 | 674.979 | — | 0 | 16 B |
+| Integral | float64 | 674.978 | — | 0 | 16 B |
 | Integral | float32 | 33.006 | 95.11% | 1.496e-6 | 8 B |
 | Integral | Q12.20 | 480.888 | 28.76% | 8.100e-6 | 12 B |
 | Derivative | float64 | 1745.847 | — | 0 | 16 B |
