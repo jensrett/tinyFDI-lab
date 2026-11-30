@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/tinyfdi-logo.png"
+  <img src="assets/logo.png"
        width="75%"
        alt="TinyFDI Logo">
 </p>
@@ -17,8 +17,6 @@
   </a>
   <img src="https://img.shields.io/badge/Status-Early%20Development-yellow.svg">
 </p>
-
-**Resource-Aware Fault Diagnosis and Sensor Data Assurance for Embedded and Connected Systems**
 
 TinyFDI is an early-stage research project aiming to bring model-based fault detection and isolation (FDI) to Internet of Things (IoT) networks. Similar to Tiny Machine Learning (TinyML), TinyFDI focuses on optimizing model-based FDI for resource-constrained embedded systems. It aims to combine resource-efficient sensor diagnostics with a unified Sensor Data Assurance Interface for local and distributed applications.
 
