@@ -44,10 +44,6 @@ do
     fi
 done
 
-# ----------------------------------------
-# Step 1: Prepare benchmark data
-# ----------------------------------------
-
 echo ""
 echo "[1/4] Preparing benchmark data"
 
@@ -57,10 +53,6 @@ echo "[1/4] Preparing benchmark data"
     "$RENODE_VENV/bin/python" \
         scripts/prepare.py --scenario "$SCENARIO"
 )
-
-# ----------------------------------------
-# Step 2: Build Zephyr application
-# ----------------------------------------
 
 echo ""
 echo "[2/4] Building Zephyr application"
@@ -79,10 +71,6 @@ echo "[2/4] Building Zephyr application"
         "$BENCHMARK_DIR"
 )
 
-# ----------------------------------------
-# Step 3: Run Renode benchmark
-# ----------------------------------------
-
 echo ""
 echo "[3/4] Running Renode benchmark"
 
@@ -93,10 +81,6 @@ echo "[3/4] Running Renode benchmark"
 
     renode-test --show-log tests/benchmark.robot
 )
-
-# ----------------------------------------
-# Step 4: Compare benchmark results
-# ----------------------------------------
 
 echo ""
 echo "[4/4] Comparing implementations"

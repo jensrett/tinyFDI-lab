@@ -9,7 +9,7 @@ The benchmark is based on the Three-Tank reference model of the [Fault Diagnosis
 As illustrated in the figure, the system consists of three interconnected water tanks with hydraulic capacitances $C_{T1}$, $C_{T2}$, and $C_{T3}$ and hydraulic resistances $R_{V1}$, $R_{V2}$, and $R_{V3}$. The available sensor measurements are the pressure in the first tank ($y_1 = p_1$), the flow rate between the second and third tanks ($y_2 = q_2$), and the inlet flow rate ($y_3 = q_0$).
 
 <p align="center">
-  <img src="ThreeTank.svg" width="85%" alt="Three-Tank System Model">
+  <img src="three_tank.svg" width="85%" alt="Three-Tank System Model">
   <br>
   <em>Three-Tank reference model including sensor measurements and modeled fault locations.</em>
 </p>

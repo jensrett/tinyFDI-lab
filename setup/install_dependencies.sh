@@ -24,10 +24,6 @@ echo "========================================"
 echo "TinyFDI Dependency Installation"
 echo "========================================"
 
-# ----------------------------------------
-# 1. Ubuntu system dependencies
-# ----------------------------------------
-
 sudo apt-get update
 
 sudo apt-get install -y \
@@ -51,10 +47,6 @@ sudo apt-get install -y \
     xz-utils \
     file
 
-# ----------------------------------------
-# 2. Zephyr Python environment
-# ----------------------------------------
-
 if [[ ! -d "$ZEPHYR_VENV" ]]; then
 
     python3 -m venv "$ZEPHYR_VENV"
@@ -63,10 +55,6 @@ if [[ ! -d "$ZEPHYR_VENV" ]]; then
         -r "$SETUP_DIR/requirements-zephyr.txt"
 
 fi
-
-# ----------------------------------------
-# 3. Zephyr workspace
-# ----------------------------------------
 
 (
     source "$ZEPHYR_VENV/bin/activate"
@@ -111,10 +99,6 @@ fi
         exit 1
     fi
 
-    # ------------------------------------
-    # 4. Zephyr SDK
-    # ------------------------------------
-
     if [[ ! -d "$SDK_DIR" ]]; then
 
         cd "$ZEPHYR_WORKSPACE/zephyr"
@@ -127,10 +111,6 @@ fi
     fi
 
 )
-
-# ----------------------------------------
-# 5. Renode stable release
-# ----------------------------------------
 
 if [[ ! -d "$RENODE_DIR" ]]; then
 
@@ -149,10 +129,6 @@ if [[ ! -d "$RENODE_DIR" ]]; then
 
 fi
 
-# ----------------------------------------
-# 6. Renode Python environment
-# ----------------------------------------
-
 if [[ ! -d "$RENODE_VENV" ]]; then
 
     python3 -m venv "$RENODE_VENV"
@@ -161,10 +137,6 @@ if [[ ! -d "$RENODE_VENV" ]]; then
         -r "$SETUP_DIR/requirements-renode.txt"
 
 fi
-
-# ----------------------------------------
-# 7. Verify installation
-# ----------------------------------------
 
 echo "========================================"
 echo "Installed tools"
