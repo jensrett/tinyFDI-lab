@@ -67,3 +67,30 @@ Once the dependencies are installed, execute the following command from the repo
 ```bash
 bash benchmarks/three_tank/run_benchmark.sh
 ```
+
+## Initial Benchmark Results
+
+As a first step towards resource-efficient embedded fault diagnosis,
+different numerical representations (Float64, Float32, and fixed-point
+Q12.20) and residual generator causalities were evaluated using a
+Three-Tank benchmark on an emulated ARM Cortex-M4F platform with
+Zephyr and Renode.
+
+| Numerical representation | Integral causality (instructions/sample) | Derivative causality (instructions/sample) |
+|---|---:|---:|
+| Float64 (baseline) | 674.98 | 1745.85 |
+| **Float32** | **33.01** | **31.01** |
+| Fixed-point (Q12.20) | 480.89 | 522.87 |
+
+*Benchmark scenario: `fV1_noise`.*
+
+The Float32 implementations reduce the executed instruction count by
+**95.11% for integral causality** and **98.22% for derivative causality**
+compared to the Float64 reference implementations.
+
+These initial results highlight the potential of platform-aware
+numerical optimization for model-based fault diagnosis on
+resource-constrained embedded devices.
+
+The benchmark serves as a foundation for the future development
+of TinyFDI's automated optimization and embedded deployment workflow.
