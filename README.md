@@ -36,6 +36,12 @@ The long-term goal is to establish an open, reusable, and hardware-portable midd
   <em>Proposed functional architecture of TinyFDI within intelligent IoT networks.</em>
 </p>
 
+## Roadmap
+
+<p align="center">
+  <img src="assets/TinyFDI_Roadmap.svg" width="70%">
+</p>
+
 ## Current Development Status
 
 The initial repository contains a benchmark providing standalone C implementations of model-based residual generators, reference datasets, automated host and emulated-target validation, and instruction-level performance measurements.
