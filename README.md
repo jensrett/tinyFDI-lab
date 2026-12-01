@@ -38,9 +38,31 @@ The long-term goal is to establish an open, reusable, and hardware-portable midd
 
 ## Roadmap
 
-<p align="center">
-  <img src="assets/TinyFDI_Roadmap.svg">
-</p>
+## Development Roadmap
+
+```mermaid
+flowchart LR
+    A["01<br/>Research &<br/>Benchmark"] --> B["02<br/>tinyFDI<br/>Core"]
+    B --> C["03<br/>Design<br/>Automation"]
+    C --> D["04<br/>Embedded<br/>Integration"]
+    D --> E["05<br/>Sensor Data<br/>Assurance"]
+
+    style A fill:#d1fae5,stroke:#059669,color:#064e3b
+    style B fill:#f3f4f6,stroke:#9ca3af,color:#374151
+    style C fill:#f3f4f6,stroke:#9ca3af,color:#374151
+    style D fill:#f3f4f6,stroke:#9ca3af,color:#374151
+    style E fill:#f3f4f6,stroke:#9ca3af,color:#374151
+```
+
+**Status:** 🟢 Completed | ⚪ Planned
+
+| Phase | Key Deliverables | Status |
+|---|---|---|
+| 01 – Research & Benchmark | Reference models, residual generators, numerical optimization, reproducible benchmarks | 🟢 Completed |
+| 02 – tinyFDI Core | Generic embedded C library, residual evaluation, fault detection and isolation | ⚪ Next milestone |
+| 03 – Design Automation | System modeling, structural analysis, automated and optimized C code generation | ⚪ Planned |
+| 04 – Embedded Integration | Zephyr OS integration, hardware validation, automated testing and fault injection | ⚪ Planned |
+| 05 – Sensor Data Assurance | Fault compensation, virtual sensors, data quality assessment, MQTT/JSON interfaces | ⚪ Planned |
 
 ## Current Development Status
 
