@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/Logo.svg"
+  <img src="assets/Logo.pdf"
        width="75%"
        alt="TinyFDI Logo">
 </p>
