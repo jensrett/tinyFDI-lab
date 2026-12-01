@@ -39,7 +39,7 @@ The long-term goal is to establish an open, reusable, and hardware-portable midd
 ## Roadmap
 
 <p align="center">
-  <img src="assets/TinyFDI_Roadmap.svg" width="70%">
+  <img src="assets/TinyFDI_Roadmap.svg">
 </p>
 
 ## Current Development Status
