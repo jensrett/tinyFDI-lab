@@ -38,8 +38,6 @@ The long-term goal is to establish an open, reusable, and hardware-portable midd
 
 ## Roadmap
 
-## Development Roadmap
-
 ```mermaid
 flowchart LR
     A["01<br/>Research &<br/>Benchmark"] --> B["02<br/>tinyFDI<br/>Core"]
@@ -59,7 +57,7 @@ flowchart LR
 | Phase | Key Deliverables | Status |
 |---|---|---|
 | 01 – Research & Benchmark | Reference models, residual generators, numerical optimization, reproducible benchmarks | 🟢 Completed |
-| 02 – tinyFDI Core | Generic embedded C library, residual evaluation, fault detection and isolation | ⚪ Next milestone |
+| 02 – tinyFDI Core | Generic embedded C library, residual evaluation, fault detection and isolation | ⚪ Planned |
 | 03 – Design Automation | System modeling, structural analysis, automated and optimized C code generation | ⚪ Planned |
 | 04 – Embedded Integration | Zephyr OS integration, hardware validation, automated testing and fault injection | ⚪ Planned |
 | 05 – Sensor Data Assurance | Fault compensation, virtual sensors, data quality assessment, MQTT/JSON interfaces | ⚪ Planned |
