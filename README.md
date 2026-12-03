@@ -31,7 +31,7 @@ The Sensor Diagnostics Layer is intended to enable resource-efficient fault dete
 The long-term goal is to establish an open, reusable, and hardware-portable middleware for trustworthy sensor data in IoT networks.
 
 <p align="center">
-  <img src="OverviewLayer.svg" width="70%" alt="TinyFDI Functional Architecture">
+  <img src="assets/OverviewLayer.svg" width="70%" alt="TinyFDI Functional Architecture">
   <br>
   <em>Proposed functional architecture of TinyFDI within intelligent IoT networks.</em>
 </p>
